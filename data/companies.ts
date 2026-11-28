@@ -57,7 +57,7 @@ export type Owner = {
 };
 
 const AVATARS = Array.from({ length: 10 }, (_, i) =>
-  withBasePath(`/assets/images/_common/avatars/avatar-${i + 1}.png`),
+  withBasePath(`/assets/images/_common/avatars/avatar-${i + 1}.webp`),
 );
 
 const OWNER_NAMES = [
@@ -91,7 +91,7 @@ export const OWNERS: Owner[] = OWNER_NAMES.map((name, i) => ({
 
 export const CURRENT_USER: Owner = {
   name: "Jensen Ackles",
-  avatar: withBasePath("/assets/images/_common/avatars/jensen.png"),
+  avatar: withBasePath("/assets/images/_common/avatars/jensen.webp"),
   email: "jensen.ackles@crm.com",
   phone: "+1 (202) 184-5501",
   role: "Head of Sales",
