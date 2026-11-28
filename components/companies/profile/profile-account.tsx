@@ -34,7 +34,11 @@ export default function ProfileAccount({
             <span className="text-muted-foreground">$</span>
             {formatMoney(company.pipelineValue)}
           </span>
-          <SegmentBar percent={company.winProbability} className="w-[60px]" />
+          <SegmentBar
+            percent={company.winProbability}
+            label="Chance to win"
+            className="w-[60px]"
+          />
         </span>
       </Button>
     </li>

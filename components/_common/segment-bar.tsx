@@ -46,12 +46,16 @@ export default function SegmentBar({
 
   return (
     <span
-      role="meter"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={percent}
-      aria-valuetext={`${percent}%`}
-      aria-label={label}
+      {...(label
+        ? {
+            role: "meter",
+            "aria-valuemin": 0,
+            "aria-valuemax": 100,
+            "aria-valuenow": percent,
+            "aria-valuetext": `${percent}%`,
+            "aria-label": label,
+          }
+        : { "aria-hidden": true })}
       className={cn(
         "flex h-[14px] items-center gap-[2px] overflow-hidden rounded-[2px] bg-white/8 px-[2px]",
         className,

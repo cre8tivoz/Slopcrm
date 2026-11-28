@@ -104,11 +104,11 @@ export default function StagePipeline({
                       type="button"
                       onClick={() => openDetail(c.id)}
                       className="ease-power3-out focus-visible:outline-foreground inline-flex items-center gap-1.5 rounded-full bg-white/6 px-2.5 py-0.5 text-xs transition-[background-color,transform] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
-                      aria-label={`View details for ${c.name}`}
                     >
+                      <span className="sr-only">View details for </span>
                       <CompanyLogo company={c} size="xs" />
                       <span className="font-medium">{c.name}</span>
-                      <span className="text-muted-foreground text-[10px] tabular-nums">
+                      <span className="text-soft text-[10px] tabular-nums">
                         ${formatMoney(c.pipelineValue)}
                       </span>
                     </button>

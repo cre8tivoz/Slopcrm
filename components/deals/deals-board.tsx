@@ -92,6 +92,7 @@ export default function DealsBoard() {
                         </span>
                         <SegmentBar
                           percent={company.winProbability}
+                          label="Chance to win"
                           className="w-14"
                         />
                         <span className="caption-style w-[3ch] shrink-0 text-right tabular-nums">

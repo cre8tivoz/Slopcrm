@@ -83,7 +83,11 @@ export function CommandCompanyRow({
       </span>
 
       <span className="hidden items-center justify-end gap-2 tabular-nums lg:flex">
-        <SegmentBar percent={company.winProbability} className="w-[60px]" />
+        <SegmentBar
+          percent={company.winProbability}
+          label="Chance to win"
+          className="w-[60px]"
+        />
         <span className="w-[4ch] text-right">{company.winProbability}%</span>
       </span>
 
