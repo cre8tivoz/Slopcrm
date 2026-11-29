@@ -1,0 +1,38 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "slopcrm",
+	"compatibility_date": "2026-11-19",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			// Self-reference must match the Worker name. See https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "slopcrm"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "slopcrm-opennext-cache"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	// Required by `npx wrangler preview`. Previews do not inherit production bindings.
+	// Images need no staging resource. R2 and the self-reference are omitted so a
+	// preview does not write the production cache or call the production Worker.
+	"previews": {
+		"images": {
+			"binding": "IMAGES"
+		}
+	}
+}
